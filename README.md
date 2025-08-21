@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# An **accessible and reusable Dropdown Menu** built with [shadcn/ui](https://ui.shadcn.com/) and Radix, featuring proper accessibility support and end-to-end testing with Playwright.
 
-## Getting Started
+---
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **UI:** shadcn/ui + Radix
+- **Styling:** Tailwind CSS
+- **Testing:** Playwright (E2E tests)
+
+---
+
+## 🛠 Installation
+
+1. Clone the repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/rafaelpascoal/nextjs-accessible-dropdown.git
+cd nextjs-accessible-dropdown
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+# or npm install / yarn install
+```
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Install shadcn/ui
 
-## Learn More
+```bash
+npx shadcn-ui init
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Choose a theme (e.g., neutral, gray, zinc, stone, slate).
+- Confirm creation of the components/ui folder.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Add required components
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx shadcn-ui add button dropdown-menu
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Run the development server
+
+```bash
+pnpm dev
+```
+
+--- 
+
+✨ Features
+- ♿ Fully accessible dropdown menu with keyboard navigation
+- ⌨️ Handles ESC key and focus management
+- 🖱 Click outside support via Radix primitives
+- 🔄 Reusable and composable architecture
+- 🧪 E2E tests covering navigation and behavior
+- ⚡ Built with modern Next.js App Router
+
+---
+
+♿ Accessibility Features
+
+This component follows accessibility best practices using Radix UI:
+
+- Focus management
+- ESC key handling
+- ARIA attributes automatically managed by Radix
+- Keyboard navigation support
+
+📦 Usage
+
+```typescript
+'use client'
+
+import AccessibleDropdown from "@/components/AccessibleDropdown"
+
+export default function Page() {
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <AccessibleDropdown />
+    </div>
+  )
+}
+```
+
+---
+
+🧪 Running Tests
+
+```bash
+pnpm test:e2e
+```
+
+---
+
+📸 Preview
+
+- 🔗 Live Demo: https://nextjs-accessible-dropdown.vercel.app
+
+---
+
+🚀 Deployment
+
+- Optimized for deployment on Vercel.
+- Connect your GitHub repository and deploy with one click.
+
+---
+
+📋 Project Checklist
+
+### Setup & Base
+
+✅ Initialize Next.js project (App Router)
+✅ Configure Git repository and GitHub remote
+✅ Install Tailwind CSS
+✅ Install shadcn/ui + Radix
+✅ Implement reusable Dropdown Menu
+✅ Update page.tsx to use the component
+✅ Update README with usage
+
+### Features
+
+✅ Accessible Dropdown Menu with multiple links
+✅ BackButton navigation for subpages
+
+### Documentation
+
+✅ README updated with usage examples
+✅ Add installation instructions for shadcn/ui
+✅ Accessibility details included
+
+### Testing
+
+✅ Configure Playwright
+✅ E2E tests for Dropdown navigation
+
+### Deployment
+
+✅ Deploy to Vercel with live demo link
+
+📂 Project Structure
+
+```bash
+src/
+ ├─ app/              # Next.js App Router structure
+ ├─ components/       # Reusable UI components
+ │   ├─ ui/           # shadcn/ui components (button, dropdown-menu)
+ │   ├─ AccessibleDropdown.tsx
+ │   └─ BackButton.tsx
+ ├─ tests/            # Playwright E2E tests
+ ```
