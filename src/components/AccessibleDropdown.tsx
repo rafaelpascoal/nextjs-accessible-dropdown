@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { LogOut, User, Settings, ChevronRight } from "lucide-react"
+import Link from "next/link"
 
 export function AccessibleDropdown() {
   return (
@@ -24,9 +25,11 @@ export function AccessibleDropdown() {
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem>
-          <User className="mr-2 h-4 w-4" />
-          Profile
+        <DropdownMenuItem asChild>
+          <Link href="/profile">
+            <User className="mr-2 h-4 w-4" />
+            Profile
+          </Link>
         </DropdownMenuItem>
 
         <DropdownMenuSub>
@@ -35,16 +38,22 @@ export function AccessibleDropdown() {
             Settings
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            <DropdownMenuItem>Security</DropdownMenuItem>
-            <DropdownMenuItem>Notifications</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings/security">Security</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings/notifications">Notifications</Link>
+            </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem>
-          <LogOut className="mr-2 h-4 w-4" />
-          Logout
+        <DropdownMenuItem asChild>
+          <Link href="/logout">
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
