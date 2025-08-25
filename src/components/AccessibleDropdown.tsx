@@ -12,7 +12,7 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { LogOut, User, Settings, ChevronRight } from "lucide-react"
+import { LogOut, User, Settings } from "lucide-react"
 import Link from "next/link"
 
 export function AccessibleDropdown() {
